@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b3d2e" />
+  <meta name="description" content="Dominoes Double-Six — HD tabletop game, pure HTML/CSS/JS, responsive 270px to 4K." />
+  <title>Dominoes — Double-Six HD</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+
+    <!-- ===================== HEADER / HUD ===================== -->
+    <header class="hud" role="banner">
+      <div class="hud-brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <h1 class="brand-title">Dominoes</h1>
+        <span class="brand-sub">Double-Six</span>
+      </div>
+
+      <div class="hud-controls">
+        <button id="btnSound" class="icon-btn" type="button"
+                aria-label="Toggle sound" aria-pressed="true" title="Sound on/off">
+          <svg class="ico ico-sound-on" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/>
+            <path d="M16 8.5a4.5 4.5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <path d="M18.5 6a7.5 7.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <svg class="ico ico-sound-off" viewBox="0 0 24 24" aria-hidden="true" hidden>
+            <path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/>
+            <path d="M16 9l5 6M21 9l-5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+
+        <button id="btnRules" class="icon-btn" type="button" aria-label="How to play" title="How to play">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/>
+            <path d="M9.5 9.2a2.5 2.5 0 1 1 3.6 2.2c-.8.5-1.1 1-1.1 1.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="12" cy="17" r="1.2" fill="currentColor"/>
+          </svg>
+        </button>
+
+        <button id="btnNewGame" class="icon-btn" type="button" aria-label="New game" title="New game">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 12a8 8 0 1 1 2.3 5.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <path d="M4 12V6m0 6h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+
+        <button id="btnSettings" class="icon-btn" type="button" aria-label="Settings" title="Settings">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z" fill="none" stroke="currentColor" stroke-width="2"/>
+            <path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.6 1.6 0 0 0-1-1.5 1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.6 1.6 0 0 0 1.5-1 1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3H9a1.6 1.6 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8V9a1.6 1.6 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z"
+                  fill="none" stroke="currentColor" stroke-width="1.6"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- ===================== STATUS BAR ===================== -->
+    <section class="statusbar" aria-live="polite">
+      <div class="status-pill status-turn" id="turnIndicator">
+        <span class="pill-label">Turn</span>
+        <span class="pill-value" id="turnValue">—</span>
+      </div>
+      <div class="status-pill status-ends" id="endsBadge">
+        <span class="pill-label">Ends</span>
+        <span class="pill-value"><span id="endLeft">–</span> • <span id="endRight">–</span></span>
+      </div>
+      <div class="status-pill status-score">
+        <span class="pill-label">Score</span>
+        <span class="pill-value"><span id="scoreP1">0</span> – <span id="scoreP2">0</span></span>
+      </div>
+      <div class="status-pill status-boneyard">
+        <span class="pill-label">Boneyard</span>
+        <span class="pill-value" id="boneyardCount">14</span>
+      </div>
+    </section>
+
+    <!-- ===================== BOARD ARENA ===================== -->
+    <main class="board-arena" role="main">
+      <div class="board-toolbar">
+        <span class="board-title" id="boardTitle">Board</span>
+        <div class="zoom-controls" role="group" aria-label="Board zoom controls">
+          <button id="btnZoomOut" class="zoom-btn" type="button" aria-label="Zoom out" title="Zoom out">−</button>
+          <button id="btnZoomFit" class="zoom-btn" type="button" aria-label="Fit board" title="Fit board">Fit</button>
+          <button id="btnZoomIn" class="zoom-btn" type="button" aria-label="Zoom in" title="Zoom in">+</button>
+        </div>
+      </div>
+
+      <div class="board-viewport" id="boardViewport" tabindex="0" aria-label="Domino board">
+        <div class="board-surface" id="boardSurface">
+          <div class="board-chain" id="boardChain" aria-live="polite">
+            <!-- Domino tiles are injected here by script.js -->
+            <div class="board-empty-hint" id="boardEmptyHint">
+              <span class="hint-icon" aria-hidden="true">🁫</span>
+              <span>Play the first tile to start the chain</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- ===================== ACTION / BONEYARD BAR ===================== -->
+    <section class="actionbar" aria-label="Game actions">
+      <button id="btnDraw" class="action-btn" type="button" disabled>
+        <span class="action-ico" aria-hidden="true">🂠</span>
+        <span class="action-label">Draw</span>
+        <span class="action-badge" id="drawBadge">14</span>
+      </button>
+      <button id="btnPass" class="action-btn" type="button" disabled>
+        <span class="action-ico" aria-hidden="true">⏭</span>
+        <span class="action-label">Pass</span>
+      </button>
+      <button id="btnCancelSel" class="action-btn ghost" type="button" disabled>
+        <span class="action-ico" aria-hidden="true">✕</span>
+        <span class="action-label">Cancel</span>
+      </button>
+      <div class="ai-thinking" id="aiThinking" hidden>
+        <span class="thinking-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>AI is thinking…</span>
+      </div>
+    </section>
+
+    <!-- ===================== PLAYER HAND ===================== -->
+    <section class="hand-area" aria-label="Your hand">
+      <div class="hand-header">
+        <span class="hand-owner" id="handOwner">Player 1</span>
+        <span class="hand-count"><span id="handCount">7</span> tiles</span>
+      </div>
+      <div class="hand-rack" id="handRack" role="listbox" aria-label="Your domino tiles">
+        <!-- Tile elements injected by script.js -->
+      </div>
+    </section>
+
+    <footer class="site-credit">Azmat Ali</footer>
+
+  </div><!-- /app-shell -->
+
+  <!-- ===================== MODAL: SETTINGS / NEW GAME ===================== -->
+  <div class="modal-backdrop" id="modalSettings" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+      <header class="modal-head">
+        <h2 id="settingsTitle">New Game / Settings</h2>
+        <button class="modal-close" type="button" data-close-modal="modalSettings" aria-label="Close">✕</button>
+      </header>
+      <div class="modal-body">
+
+        <fieldset class="opt-group">
+          <legend>Opponent</legend>
+          <label class="opt">
+            <input type="radio" name="opponent" value="ai" checked />
+            <span>Player vs AI</span>
+          </label>
+          <label class="opt">
+            <input type="radio" name="opponent" value="human" />
+            <span>Local 2-Player (Pass &amp; Play)</span>
+          </label>
+        </fieldset>
+
+        <fieldset class="opt-group" id="aiDifficultyGroup">
+          <legend>AI Difficulty</legend>
+          <label class="opt">
+            <input type="radio" name="aiLevel" value="casual" checked />
+            <span>Casual — plays any valid tile</span>
+          </label>
+          <label class="opt">
+            <input type="radio" name="aiLevel" value="strategic" />
+            <span>Strategic — high pips, doubles, defense</span>
+          </label>
+        </fieldset>
+
+        <fieldset class="opt-group">
+          <legend>Rule Variant</legend>
+          <label class="opt">
+            <input type="radio" name="ruleMode" value="draw" checked />
+            <span>Draw Mode — draw until playable</span>
+          </label>
+          <label class="opt">
+            <input type="radio" name="ruleMode" value="block" />
+            <span>Block Mode — no boneyard, auto-pass</span>
+          </label>
+        </fieldset>
+
+        <fieldset class="opt-group">
+          <legend>Target Score</legend>
+          <label class="opt">
+            <input type="radio" name="targetScore" value="50" checked />
+            <span>50 points</span>
+          </label>
+          <label class="opt">
+            <input type="radio" name="targetScore" value="100" />
+            <span>100 points</span>
+          </label>
+          <label class="opt">
+            <input type="radio" name="targetScore" value="0" />
+            <span>Endless rounds</span>
+          </label>
+        </fieldset>
+
+        <fieldset class="opt-group">
+          <legend>Pip Style</legend>
+          <label class="opt">
+            <input type="radio" name="pipStyle" value="colored" checked />
+            <span>Colored pips (tournament)</span>
+          </label>
+          <label class="opt">
+            <input type="radio" name="pipStyle" value="classic" />
+            <span>Classic black pips</span>
+          </label>
+        </fieldset>
+
+      </div>
+      <footer class="modal-foot">
+        <button id="btnStartGame" class="btn primary" type="button">Start New Game</button>
+        <button id="btnResetMatch" class="btn danger" type="button">Reset Match</button>
+      </footer>
+    </div>
+  </div>
+
+  <!-- ===================== MODAL: ROUND SUMMARY ===================== -->
+  <div class="modal-backdrop" id="modalSummary" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="summaryTitle">
+      <header class="modal-head">
+        <h2 id="summaryTitle">Round Summary</h2>
+        <button class="modal-close" type="button" data-close-modal="modalSummary" aria-label="Close">✕</button>
+      </header>
+      <div class="modal-body">
+        <div class="summary-banner" id="summaryBanner">DOMINO!</div>
+        <p class="summary-text" id="summaryText"></p>
+        <div class="summary-hands">
+          <div class="summary-hand">
+            <h3>Player 1</h3>
+            <div class="summary-pips" id="summaryP1Pips"></div>
+            <p class="summary-total">Total: <strong id="summaryP1Total">0</strong></p>
+          </div>
+          <div class="summary-hand">
+            <h3>Player 2</h3>
+            <div class="summary-pips" id="summaryP2Pips"></div>
+            <p class="summary-total">Total: <strong id="summaryP2Total">0</strong></p>
+          </div>
+        </div>
+        <div class="summary-scores">
+          <span>Match Score — P1: <strong id="summaryScoreP1">0</strong></span>
+          <span>P2: <strong id="summaryScoreP2">0</strong></span>
+        </div>
+      </div>
+      <footer class="modal-foot">
+        <button id="btnNextRound" class="btn primary" type="button">Next Round</button>
+        <button id="btnSummaryReset" class="btn danger" type="button">Reset Match</button>
+      </footer>
+    </div>
+  </div>
+
+  <!-- ===================== MODAL: RULES HELP ===================== -->
+  <div class="modal-backdrop" id="modalRules" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="rulesTitle">
+      <header class="modal-head">
+        <h2 id="rulesTitle">How to Play</h2>
+        <button class="modal-close" type="button" data-close-modal="modalRules" aria-label="Close">✕</button>
+      </header>
+      <div class="modal-body rules-body">
+        <h3>Goal</h3>
+        <p>Be the first to play all your tiles, or force a blocked board with the lowest remaining pip total.</p>
+        <h3>Setup</h3>
+        <p>28 Double-Six tiles are shuffled. Each player gets 7; 14 go to the boneyard. The player holding the highest double (6|6 → 0|0) starts; otherwise, the highest total pips starts.</p>
+        <h3>Playing</h3>
+        <p>Match one half of a tile to either open end of the chain. If your tile matches both ends, you'll choose Left or Right.</p>
+        <h3>Drawing</h3>
+        <p>In Draw Mode, if you have no matching tile, draw from the boneyard until you can play (or it's empty, then pass). In Block Mode, your turn passes automatically.</p>
+        <h3>Scoring</h3>
+        <p>Empty your hand (<strong>DOMINO!</strong>) to score the opponent's remaining pips. If the board is blocked, the lower remaining pip total wins and scores the opponent's pips; a tie is a draw (0 pts).</p>
+        <h3>Shortcuts</h3>
+        <p><kbd>Esc</kbd> cancel selection · <kbd>D</kbd> draw · <kbd>Enter</kbd> confirm</p>
+      </div>
+      <footer class="modal-foot">
+        <button class="btn primary" type="button" data-close-modal="modalRules">Got it</button>
+      </footer>
+    </div>
+  </div>
+
+  <!-- ===================== PRIVACY CURTAIN (PASS & PLAY) ===================== -->
+  <div class="privacy-curtain" id="privacyCurtain" hidden>
+    <div class="curtain-card">
+      <div class="curtain-icon" aria-hidden="true">🔒</div>
+      <h2 class="curtain-title" id="curtainTitle">Pass device to Player 2</h2>
+      <p class="curtain-text">Your tiles are hidden. Tap below when ready to reveal your hand.</p>
+      <button id="btnRevealHand" class="btn primary" type="button">Reveal My Tiles</button>
+    </div>
+  </div>
+
+  <!-- ===================== TOAST ===================== -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
